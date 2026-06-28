@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>카테고리별 할 일 관리</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>카테고리별 할 일 관리</h1>
+  </header>
+
+  <main>
+    <section class="panel" id="category-panel">
+      <h2>카테고리</h2>
+      <form id="category-form">
+        <input type="text" id="category-name-input" placeholder="새 카테고리 이름" />
+        <button type="submit">추가</button>
+      </form>
+      <ul id="category-list"></ul>
+    </section>
+
+    <section class="panel" id="todo-panel">
+      <h2>할 일</h2>
+      <form id="todo-form">
+        <input type="text" id="todo-title-input" placeholder="할 일 제목" required />
+        <select id="todo-category-select" required>
+          <option value="">카테고리 선택</option>
+        </select>
+        <input type="date" id="todo-date-input" required />
+        <button type="submit">추가</button>
+      </form>
+
+      <div class="filter-info">
+        <span id="active-category-label">전체 카테고리</span>
+        <button id="reset-filter-btn" type="button">전체 보기</button>
+      </div>
+
+      <div class="date-nav">
+        <button id="prev-date-btn" type="button">← 이전</button>
+        <button id="today-date-btn" type="button">오늘</button>
+        <button id="next-date-btn" type="button">다음 →</button>
+        <input type="date" id="date-picker-input" />
+      </div>
+
+      <h3 id="overdue-title">밀린 할 일</h3>
+      <ul id="overdue-list"></ul>
+
+      <h3 id="today-title">오늘 할 일</h3>
+      <ul id="today-list"></ul>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js"></script>
+</body>
+</html>

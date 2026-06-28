@@ -1,0 +1,192 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, "Segoe UI", Roboto, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  background: #f5f6f8;
+  color: #1f2329;
+}
+
+header {
+  padding: 20px 16px;
+  background: #fff;
+  border-bottom: 1px solid #e3e5e8;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 20px;
+}
+
+main {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 16px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.panel {
+  background: #fff;
+  border: 1px solid #e3e5e8;
+  border-radius: 8px;
+  padding: 16px;
+  flex: 1 1 320px;
+}
+
+.panel h2 {
+  margin-top: 0;
+  font-size: 16px;
+}
+
+form {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+input, select {
+  padding: 8px;
+  border: 1px solid #d0d3d8;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+button {
+  padding: 8px 12px;
+  border: none;
+  border-radius: 6px;
+  background: #2f6fed;
+  color: #fff;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+button:hover {
+  background: #2557c0;
+}
+
+#category-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+#category-list li {
+  padding: 10px;
+  border: 1px solid #e3e5e8;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+#category-list li.active {
+  border-color: #2f6fed;
+  background: #eef3ff;
+}
+
+.category-name {
+  font-weight: 600;
+}
+
+.category-meta {
+  font-size: 12px;
+  color: #6b7280;
+  margin-top: 4px;
+}
+
+.filter-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.filter-info button {
+  background: #e3e5e8;
+  color: #1f2329;
+  font-size: 12px;
+  padding: 4px 10px;
+}
+
+.date-nav {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.date-nav button {
+  background: #e3e5e8;
+  color: #1f2329;
+}
+
+.panel h3 {
+  font-size: 14px;
+  margin: 16px 0 8px;
+}
+
+#overdue-list,
+#today-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.todo-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px;
+  border: 1px solid #e3e5e8;
+  border-radius: 6px;
+}
+
+.todo-item.overdue {
+  border-left: 3px solid #e0463f;
+}
+
+.todo-item.checked .todo-title {
+  text-decoration: line-through;
+  color: #9aa0a6;
+}
+
+.todo-main {
+  flex: 1;
+}
+
+.todo-title {
+  font-weight: 600;
+}
+
+.todo-meta {
+  font-size: 12px;
+  color: #6b7280;
+  margin-top: 4px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.todo-item button.delete-btn {
+  background: #f3f4f6;
+  color: #e0463f;
+  font-size: 12px;
+}
+
+.empty-message {
+  color: #9aa0a6;
+  font-size: 13px;
+  padding: 8px 0;
+}

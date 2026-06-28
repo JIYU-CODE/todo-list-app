@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>Supabase 연결 테스트</title>
+</head>
+<body>
+  <h1>Supabase 연결 테스트</h1>
+  <p id="status">연결 확인 중...</p>
+  <ul id="result"></ul>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const SUPABASE_URL = "https://gcttnvupgwvticnxnoyr.supabase.co";
+    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_M0Z1dSLRUzBsDHYQYISutg_iRQZEO_l";
+
+    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+    async function testConnection() {
+      const { data, error } = await supabaseClient.from("categories").select("*");
+      const statusEl = document.getElementById("status");
+      const resultEl = document.getElementById("result");
+
+      if (error) {
+        statusEl.textContent = "연결 실패: " + error.message;
+        return;
+      }
+
+      statusEl.textContent = "연결 성공! 카테고리 " + data.length + "개를 찾았습니다.";
+      data.forEach((category) => {
+        const li = document.createElement("li");
+        li.textContent = category.name;
+        resultEl.appendChild(li);
+      });
+    }
+
+    testConnection();
+  </script>
+</body>
+</html>
